@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PC Cleaner</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>PC Cleaner</h1>
+    <select id="lang" aria-label="Language">
+      <option value="vi">Tiếng Việt</option>
+      <option value="ja">日本語</option>
+    </select>
+  </header>
+  <div id="update" class="update" hidden>
+    <span id="updatetext"></span>
+    <button id="updatebtn" class="primary" data-i18n="download"></button>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button role="tab" id="tabbtn-main" data-tab="main" aria-selected="true" data-i18n="tabMain"></button>
+    <button role="tab" id="tabbtn-about" data-tab="about" aria-selected="false" data-i18n="tabAbout"></button>
+  </nav>
+  <div id="tab-main" role="tabpanel">
+  <section>
+    <h2 data-i18n="secClean"></h2>
+    <ul id="cats"></ul>
+    <div class="row">
+      <button id="scan" data-i18n="scan"></button>
+      <button id="clean" class="primary" data-i18n="clean"></button>
+    </div>
+    <p id="status" aria-live="polite"></p>
+  </section>
+  <section>
+    <h2 data-i18n="secRam"></h2>
+    <div class="bar"><div id="ramfill"></div></div>
+    <p class="hint" id="ramtext"></p>
+    <div class="row">
+      <button id="freeram" data-i18n="freeRam"></button>
+    </div>
+    <p id="ramstatus" aria-live="polite"></p>
+    <label class="line"><input id="ramauto" type="checkbox"> <span data-i18n="ramAuto"></span>
+      <input id="ramthr" type="number" min="50" max="99"> %</label>
+    <p class="hint" data-i18n="ramHint"></p>
+  </section>
+  <section>
+    <h2 data-i18n="secSettings"></h2>
+    <label class="line"><span data-i18n="ageBefore"></span>
+      <input id="age" type="number" min="0" max="365"> <span data-i18n="days"></span></label>
+    <label class="line"><input id="auto" type="checkbox"> <span data-i18n="autoEvery"></span>
+      <input id="interval" type="number" min="1" max="90"> <span data-i18n="days"></span></label>
+    <label class="line"><input id="autostart" type="checkbox"> <span data-i18n="autostart"></span></label>
+    <p class="hint" data-i18n="cleanHint"></p>
+    <p class="hint" id="lastrun"></p>
+  </section>
+  </div>
+  <div id="tab-about" role="tabpanel" hidden>
+    <section class="about">
+      <h2 id="aboutname">PC Cleaner</h2>
+      <p data-i18n="aboutDesc"></p>
+      <dl>
+        <dt data-i18n="author"></dt><dd>Okamoto Takashi</dd>
+        <dt>Email</dt><dd>okatech0311@gmail.com</dd>
+        <dt>Website</dt><dd>https://www.okadev.jp</dd>
+      </dl>
+    </section>
+  </div>
+</main>
+<script src="main.js"></script>
+</body>
+</html>
